@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hulmyfies | Handmade Flower Art</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #fdf6f0, #fdf1e6);
+      color: #4b3a2f;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating petals */
+    .petal {
+      position: fixed;
+      top: -50px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateX(var(--x)) translateY(110vh) rotate(var(--rot)); opacity: 0.2; }
+    }
+
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #fce8d8, #f8e6dc);
+      padding: 60px 20px;
+      border-bottom: 2px solid #e0c8b0;
+      position: relative;
+      z-index: 2;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      color: #b38b6d;
+      font-size: 3.2em;
+      margin-bottom: 15px;
+    }
+    header p {
+      font-style: italic;
+      color: #6f5b4d;
+      font-size: 1.3em;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 30px 25px;
+      background: linear-gradient(135deg, #fff6f0, #fffaf8);
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      color: #b38b6d;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .about {
+      font-size: 1.15em;
+      color: #5c4b3d;
+      line-height: 1.9em;
+      text-align: justify;
+      background: linear-gradient(135deg, #fff1e8, #fdf6f0);
+      padding: 30px 25px;
+      border-radius: 25px;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.03);
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .highlight {
+      color: #b38b6d;
+      font-weight: 600;
+    }
+
+    .bold {
+      font-weight: 700;
+    }
+
+    .price-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #fff5f2, #fff1e8);
+      padding: 30px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      transition: all 0.4s ease, transform 0.6s ease;
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 15px;
+      transition: transform 0.6s ease, opacity 0.8s ease;
+    }
+    .card img:hover {
+      transform: scale(1.05);
+      opacity: 0.95;
+    }
+
+    .card h3 {
+      color: #b38b6d;
+      margin-bottom: 12px;
+      font-size: 1.4em;
+    }
+
+    .card p {
+      color: #6f5b4d;
+      font-size: 1em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 15px;
+      background: linear-gradient(135deg, #fce8d8, #f8e6dc);
+      color: #6f5b4d;
+      font-size: 0.95em;
+      border-top: 2px solid #e0c8b0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Animation Class */
+    .animate {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+  <h1>✿ Hulmyfies ✿</h1>
+  <p>Hand Crafted with Heart & Harmony</p>
+</header>
+
+<style>
+.hero-header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #fff8f2, #fbeee6, #fdf6f0);
+  border-bottom: 2px solid #e4c8b0;
+  box-shadow: 0 8px 25px rgba(190, 150, 120, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating glow animation */
+.hero-header::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+  animation: glowmove 12s infinite linear;
+}
+
+@keyframes glowmove {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* main heading */
+.hero-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5em;
+  color: #b68d6e;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(179, 139, 109, 0.25);
+  animation: fadeDown 1.5s ease;
+}
+
+/* tagline */
+.hero-header p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3em;
+  color: #6f5b4d;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+  animation: fadeUp 1.8s ease;
+}
+
+/* animations */
+@keyframes fadeDown {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* optional soft petal floating icons */
+.hero-header h1::after {
+  content: "✨";
+  position: absolute;
+  animation: float 6s ease-in-out infinite;
+  left: 52%;
+  top: 65%;
+  opacity: 0.6;
+  font-size: 1.2em;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+</style>
+
+
+  <section>
+    <h2 class="about-heading">About Us</h2>
+    <p class="about">
+      At <strong>Hulmyfies</strong>, we believe that <span class="bold">dreams are meant to be brought to life</span>. Inspired by the Arabic word <em>حلم (hulm)</em>, meaning “dream,” our brand transforms imagination into breathtaking artistry. Every creation reflects a careful balance of <span class="bold">imagination, beauty, and heartfelt emotion</span>, making each piece a story waiting to be told. 
+      We specialize in handcrafted flower bouquets, artistic gifts, and decorative pieces that celebrate not just gifting, but the art of living beautifully. From adorning your home with delicate floral décor to offering thoughtful presents for loved ones, our creations are designed to <span class="bold">spark joy, inspire moments of reflection, and evoke pure delight</span>. 
+      At Hulmyfies, every piece is more than just a product — it is a <span class="bold">labor of love</span>, a moment captured in nature, and a symbol of self-expression and care. Whether you’re treating yourself in celebration of self-love or finding the perfect gift for someone special, Hulmyfies ensures that each arrangement, bouquet, or décor piece is imbued with meaning, elegance, and charm. 
+      <span class="highlight">Dream it. Hold it. Gift it.</span> Each creation blooms with love, creativity, and the magic of handcrafted artistry, designed to bring warmth and inspiration into every space. <span class="bold">Where dreams bloom, hearts flourish, and imagination takes root</span>.🌿
+    </p>
+
+    <h2 class="about-heading">Our Creations</h2>
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hulmyfies | Price List</title>
+  <style>
+    /* 🌸 Global Aesthetic Theme */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #f9f6f3, #f2ede8, #e7f4f8);
+      color: #5a4634;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      text-align: center;
+      color: #b38b6d;
+      font-size: 2.5em;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    /* 🌼 Price List Container */
+    .price-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px;
+      max-width: 1200px;
+    }
+
+    /* 🌸 Card Styling */
+    .card {
+      background: linear-gradient(135deg, #fffdfb, #fff4ec);
+      padding: 25px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease, transform 0.6s ease;
+      border: 2px solid rgba(204, 173, 149, 0.35);
+      width: 360px;
+      margin: 0 auto;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      border-color: rgba(179, 139, 109, 0.6);
+    }
+
+    /* 📸 Image Styling */
+    .card img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      border: 1.5px solid rgba(179, 139, 109, 0.3);
+      transition: transform 0.6s ease, opacity 0.8s ease, border-color 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.03);
+      opacity: 0.97;
+      border-color: rgba(179, 139, 109, 0.55);
+    }
+
+    /* 💫 Text Styling */
+    .card h3 {
+      color: #b38b6d;
+      margin-bottom: 12px;
+      font-size: 1.5em;
+    }
+
+    .card p {
+      color: #6f5b4d;
+      font-size: 1em;
+      line-height: 1.7em;
+    }
+
+    .card strong {
+      color: #a46b4d;
+      font-weight: bold;
+    }
+
+    /* 🍂 Autumn Card Theme */
+    .autumn {
+      border-color: rgba(189, 133, 92, 0.4);
+      background: linear-gradient(135deg, #fffaf6, #fef2e8);
+    }
+
+    .autumn:hover {
+      border-color: rgba(181, 117, 67, 0.7);
+      box-shadow: 0 15px 40px rgba(189, 133, 92, 0.25);
+    }
+
+    /* 💠 Atlantis Card Theme */
+    .ocean {
+      border-color: rgba(140, 190, 210, 0.4);
+      background: linear-gradient(135deg, #f2faff, #e8f6f9);
+    }
+
+    .ocean:hover {
+      border-color: rgba(95, 163, 190, 0.7);
+      box-shadow: 0 15px 40px rgba(95, 163, 190, 0.25);
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .card {
+        width: 90%;
+      }
+
+      .card img {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ Our Handcrafted Collection ✨</h1>
+
+  <div class="price-list">
+    <!-- 🍂 Amor d’Autumn -->
+    <div class="card autumn">
+      <img src="Amor Autumn.jpg" alt="Elegant autumn bouquet">
+      <h3>𝐀𝐦𝐨𝐫 𝐝’𝐀𝐮𝐭𝐮𝐦𝐧🍂</h3>
+      <p>
+        Featuring shades of beige, brown and soft gold. The flowers are artistically arranged with pipe cleaners and lace ribbons, creating a cozy, vintage aesthetic. It perfectly captures the warmth of fall, ideal for seasonal décor or heartfelt handmade gifting.
+        <br><strong>₹1,300</strong>
+      </p>
+    </div>
+
+    <!-- 💠 Atlantis Bloom -->
+    <div class="card ocean">
+      <img src="Bloom.jpg" alt="Elegant ocean bloom">
+      <h3>𝐓𝐡𝐞 𝐀𝐭𝐥𝐚𝐧𝐭𝐢𝐬 𝐁𝐥𝐨𝐨𝐦💠</h3>
+      <p>
+        A mesmerizing blend of turquoise, aqua, and violet handmade blooms — arranged with delicate ribbons, capturing the calm of ocean waves and the charm of spring blossoms. Perfect for elegant gifting or adding a serene touch to your home.
+        <br><strong>₹1,200</strong>
+      </p>
+    </div>
+  </div>
+  </section>
+
+  <footer>
+  © 2025 <span class="brand">Hulmyfies</span> | 
+  Handcrafted with Heart & Harmony 💐 | 
+  <a href="https://www.instagram.com/hulmyfies" target="_blank" class="insta">
+    ˗ˋˏ ♡ 𝐈𝐧𝐬𝐭𝐚𝐠𝐫𝐚𝐦: @hulmyfies ♡ ˎˊ˗
+  </a>
+</footer>
+
+<style>
+  footer {
+    background: linear-gradient(135deg, #f8f5f2, #f0e6e0);
+    color: #5a4a47;
+    text-align: center;
+    padding: 20px 15px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.08);
+    letter-spacing: 0.5px;
+  }
+
+  footer .brand {
+    font-weight: 600;
+    color: #c69c7b;
+    font-style: italic;
+  }
+
+  footer a.insta {
+    text-decoration: none;
+    color: #b4846c;
+    transition: all 0.3s ease;
+  }
+
+  footer a.insta:hover {
+    color: #9e6f55;
+    text-shadow: 0 0 5px rgba(198,156,123,0.3);
+  }
+
+  footer::before {
+    content: "❀";
+    color: #d3b8a0;
+    font-size: 18px;
+    margin-right: 5px;
+  }
+
+  footer::after {
+    content: "❀";
+    color: #d3b8a0;
+    font-size: 18px;
+    margin-left: 5px;
+  }
+</style>
+
+
+  <script>
+    // Animate elements on scroll
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.about, .card, h2.about-heading');
+      const triggerBottom = window.innerHeight * 0.85;
+
+      elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < triggerBottom) {
+          el.classList.add('animate');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+
+    // Generate floating petals
+    const numPetals = 35;
+    const colors = ['#FCD5CE', '#F8EDEB', '#FFE5B4', '#FFD7BA', '#FFE4E1'];
+    for(let i = 0; i < numPetals; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const size = 10 + Math.random() * 20;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size}px`;
+      petal.style.backgroundColor = color;
+      const randomX = Math.random() * window.innerWidth - 50;
+      const randomDuration = 10 + Math.random() * 15;
+      const rotation = `${Math.random()*360}deg`;
+      petal.style.left = `${randomX}px`;
+      petal.style.setProperty('--x', `${Math.random()*200 - 100}px`);
+      petal.style.setProperty('--rot', rotation);
+      petal.style.animationDuration = `${randomDuration}s`;
+      document.body.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
